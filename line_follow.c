@@ -15,8 +15,8 @@ void line_follow_init(void)
 {
     motor_init(1);
     motor_init(2);
-    motor_set_direction(1, 1);   // 左轮正转
-    motor_set_direction(2, 2);   // 右轮正转
+    motor_set_direction(1, 2);   // 电机1为右轮，方向2
+    motor_set_direction(2, 1);   // 电机2为左轮，方向1
     follow_active = 1;
 }
 
@@ -55,11 +55,13 @@ static int get_track_error(void)
 
 /**
  * @brief 设置电机速度
+ * @param left_duty  左轮占空比（电机2）
+ * @param right_duty 右轮占空比（电机1）
  */
 static void set_motor_speed(int left_duty, int right_duty)
 {
-    motor_set_duty(1, (uint16_t)left_duty);
-    motor_set_duty(2, (uint16_t)right_duty);
+    motor_set_duty(1, (uint16_t)right_duty);  // 电机1为右轮
+    motor_set_duty(2, (uint16_t)left_duty);   // 电机2为左轮
 }
 
 /**
