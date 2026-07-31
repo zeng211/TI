@@ -3,10 +3,10 @@
 
 #include <stdint.h>
 
-// 循迹相关常量
+// 循迹相关参数
 #define TRACK_BASE_SPEED    3000    // 基础速度
 #define TRACK_MAX_OFFSET    2000    // 最大转向补偿
-#define TRACK_KP            500     // 比例系数（P控制）
+#define TRACK_KP            500     // 比例系数
 
 // 循迹初始化
 void line_follow_init(void);
